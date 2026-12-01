@@ -113,8 +113,12 @@ Copy this into the PR description or the mapping document and check items off:
 10. **Credential formats.** A generated input is a plain random string. Find out what each
     consumer expects: a prefix (`sk-...`), a JSON list (`["key"]`), an exact length, a character
     set. Adapt in the launcher. Two forms of one value come from one input.
-11. **Launcher for images that don't use the SDK.** Add a launcher to the thin image. It resolves
-    bindings with `@alienplatform/sdk` (for example `postgres("db").connection()`), sets the env
+11. **Launcher for images that don't use the SDK.** If the app is Python, skip the launcher for
+    bindings: the app resolves them in-process with `alienplatform` (`pip install alienplatform`),
+    for example `await postgres("db").connection()` and `sqlalchemy_async_engine_kwargs()`, or
+    `await container("api").internal_url()`. Use a launcher when the image is not Python and
+    can't change, or when you must not touch the app's code. Add it to the thin image. It
+    resolves bindings with `@alienplatform/sdk` (for example `postgres("db").connection()`), sets the env
     names the app already reads, rewrites public URLs from resolved endpoints, then execs the
     original `Entrypoint` and `Cmd` from step 4. This one module is the only code that knows
     about Alien. The SDK's native module needs glibc. On a musl (Alpine) image, either copy the
@@ -124,7 +128,8 @@ Copy this into the PR description or the mapping document and check items off:
     image into `/opt/launcher/`. Start it with
     `/opt/launcher/glibc/ld-linux-x86-64.so.2 --library-path /opt/launcher/glibc:/opt/launcher/lib /opt/launcher/node launch.mjs`.
     The app it then execs keeps its own musl loader.
-    Read credentials through the SDK (`postgres("db").connection()`); don't parse
+    Read credentials through the SDK (`postgres("db").connection()` in TypeScript, or the same
+    call in `alienplatform` for Python); don't parse
     `ALIEN_*_BINDING` or its secret yourself, since their fields differ by platform. Don't name
     launcher files after a package the image imports (`litellm.py` next to an app that imports
     `litellm` shadows it). Test with the image's own entrypoint, not an in-process import.

@@ -1,8 +1,8 @@
 ---
 name: alien-integration
-description: Implements an approved Alien design in a repository, from an agent or a cache to the part of the product that touches customer data or the whole product. Covers a readable alien.ts, workload code with @alienplatform/sdk, inputs and generated secrets, frozen and live resources, commands and remote bindings, local runs with alien dev, tests, releases from CI, setup links and status in the vendor backend, the customer runbook, and validation in a real cloud. Also converts an existing install (Helm chart, Kustomize, Docker Compose, ECS task definitions, Terraform, Ansible) and its stateful dependencies such as Postgres, Redis, ClickHouse, or Temporal. Use after the alien-architecture skill or when docs/alien-architecture.md exists, or when asked to add Alien, BYOC, customer-managed keys, local models, Remote Operator, single-tenant, on-prem, or Kubernetes deployments to a repo, or to move an existing deploy onto Alien.
+description: Implements an approved Alien design in a repository, from an agent or a cache to the part of the product that touches customer data or the whole product. Covers a readable alien.ts, workload code with @alienplatform/sdk (TypeScript) or alienplatform (Python), inputs and generated secrets, frozen and live resources, commands and remote bindings, local runs with alien dev, tests, releases from CI, setup links and status in the vendor backend, the customer runbook, and validation in a real cloud. Also converts an existing install (Helm chart, Kustomize, Docker Compose, ECS task definitions, Terraform, Ansible) and its stateful dependencies such as Postgres, Redis, ClickHouse, or Temporal. Use after the alien-architecture skill or when docs/alien-architecture.md exists, or when asked to add Alien, BYOC, customer-managed keys, local models, Remote Operator, single-tenant, on-prem, or Kubernetes deployments to a repo, or to move an existing deploy onto Alien.
 license: Apache-2.0
-compatibility: Requires Node.js 20+, Docker for alien dev, and network access to alien.dev. Cloud validation needs an AWS, Google Cloud, or Azure account the user controls.
+compatibility: Requires Node.js 20+ (or Python 3.10+ for Python workloads), Docker for alien dev, and network access to alien.dev. Cloud validation needs an AWS, Google Cloud, or Azure account the user controls.
 metadata:
   author: alienplatform
   version: "0.2.0"
@@ -120,7 +120,12 @@ Declare what the decision record deploys and nothing else. Rules that reviewers 
 
 ### 4. Write the code that runs in the deployment
 
-Use `@alienplatform/sdk` in the workload: `command()` for functions your backend calls,
+Use the Alien SDK in the workload, never hand-parsed `ALIEN_*_BINDING` variables. TypeScript uses
+`@alienplatform/sdk`. Python uses `alienplatform` (`pip install alienplatform`) with the same
+factories: `postgres("db").connection()` plus `sqlalchemy_async_engine_kwargs()` for an async
+SQLAlchemy engine, `storage("files")`, `container("api").internal_url()`. Rust uses `alien-sdk`.
+See `https://alien.dev/docs/reference/sdk/python.md` and
+`https://alien.dev/docs/infrastructure/using-resources.md`. In TypeScript, `command()` for functions your backend calls,
 `storage()`, `kv()`, `queue()`, `vault()`, `postgres()` for linked resources. Return counts and
 status from commands, not content. Do not edit the product's core to fit Alien; wrap it, and put
 any required core change behind an opt-in flag that leaves current behavior unchanged.

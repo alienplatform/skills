@@ -215,7 +215,8 @@ mode's maturity for your SDK language before choosing it.
   (`temporal-server`, `temporal-sql-tool`) onto a Debian base instead.
 - The launch script reads the host and port from the database binding (`ALIEN_DB_BINDING`, JSON
   tagged by `service`; see `reference/environment-variables`). The fields differ by backend:
-  Aurora has `clusterEndpoint` and needs TLS, local Postgres has `host` and no TLS. Branch on
+  Aurora has `clusterEndpoint` and needs TLS, local Postgres has `host` and no TLS. The SDK's
+  `connection()` hides this difference, so prefer it to reading the JSON. Branch on
   `service` and run the launcher under both. Then:
   1. `temporal-sql-tool --plugin postgres12 --endpoint <host> --port <port> --user temporal
      --database temporal update-schema -d .../postgresql/v12/temporal/versioned`. On a new
