@@ -57,7 +57,7 @@ Copy this checklist and tick it off:
 One batch, multiple choice, each with **Other**. Pre-select from what the code shows.
 
 1. **What should the customer connect?** (multi-select) Their cloud account for a deployment /
-   their encryption key / their AI models / their storage / remote sandboxes / Other
+   their encryption key / their AI models / their storage / Other
 2. **Which platforms?** (multi-select) AWS / Google Cloud / Azure / Kubernetes / Linux servers /
    Other
 3. **How does the admin set up?** A Deploy button that opens the deployment portal (recommended) /

@@ -128,7 +128,7 @@ access there, and your backend uses it with short-lived credentials.
 Your backend runs sandboxes or jobs in your customer's account and drives them through remote
 bindings, while everything stored stays hosted. Route per tenant with an explicit placement record;
 never fall back to hosted execution on error. Say exactly which outputs (command output, file
-contents) return to the hosted side. Docs: `infrastructure/sandbox/customer-sandboxes`.
+contents) return to the hosted side. Docs: `infrastructure/sandbox`, `guide/remote-bindings`.
 
 ## 3. A local cache
 
