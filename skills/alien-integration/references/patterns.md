@@ -55,7 +55,7 @@ your customer's app with its own identity.
 ## Stateless execution in your customer's account
 
 A hosted service runs sandboxes or jobs in your customer's account. Docs:
-`infrastructure/sandbox/customer-sandboxes`, `infrastructure/sandbox`.
+`infrastructure/sandbox`, `guide/remote-bindings`.
 
 - Route per tenant with a placement record. A tenant with no record takes today's path unchanged.
 - Make the tenant ID a required field on the provision call so the compiler finds every caller.

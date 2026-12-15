@@ -21,7 +21,7 @@ what fails, and check it again. Details are on the matching pages under
 - [ ] Links are created when the admin clicks, not when the page renders. A page view never mints credentials.
 - [ ] Each link sets `maxDeployments` (usually 1) and an `expiresAt` (for example 7 days). A customer who starts over gets a new link for the same group.
 - [ ] `allowedPlatforms` and `allowedSetupMethods` list only what you support and tested. Sizes and network are in `stackSettings.defaults`.
-- [ ] `setupItems` lists what the customer connects (keys, models, bucket, sandbox), each with `required`. Omit it for a link that only deploys your stack.
+- [ ] `setupItems` lists what the customer connects (keys, models, bucket), each with `required`. Omit it for a link that only deploys your stack.
 - [ ] The group name is short and DNS-safe. It becomes a prefix on resources in your customer's account.
 - [ ] You decided what one group is: usually one customer organization, sometimes one customer environment.
 - [ ] To find the deployment, list `GET /v1/deployments?project=…&deploymentGroup=…` and skip `delete-pending`, `deleting`, `deleted`, and `retained`. A lost group ID comes back from `GET /v1/deployment-groups/by-external-id`.
