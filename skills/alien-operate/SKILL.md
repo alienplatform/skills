@@ -51,7 +51,11 @@ Run `alien <command> --help` before using a flag you haven't seen in this sessio
 9. **Fix forward.** Fix the code and release again. Use `pin` to hold one deployment, or promote
    the previous release to roll back a channel.
 10. **Parse errors mean an old CLI.** Run `alien upgrade`, then repeat the command.
-11. **No customer names** in anything you write down. Use `customer-1`.
+11. **Don't manage cloud machines one by one.** `drain-machine` and `remove-machine` work only on
+    Your machines deployments. On AWS, Google Cloud, and Azure, Alien replaces machines itself:
+    change the machine type or count with `deployments set-compute`. Don't terminate machines in
+    the cloud console to unblock an update.
+12. **No customer names** in anything you write down. Use `customer-1`.
 
 ## Investigation
 

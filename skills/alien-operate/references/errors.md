@@ -16,7 +16,7 @@ or `get --json`. Docs: `https://alien.dev/docs/production/troubleshooting.md`.
 | `Container replicas did not become healthy …` | Wrapper: the replica never passed its health check | Depends | `alien logs` and `alien logs --system` for the first startup error. `sts:AssumeRole failed` or credential errors point at initial setup. |
 | `Polling timed out after N attempts …` | Wrapper: a resource stopped making progress | Depends | `deployments events`, `alien logs --system`, then `get --json` for the resource's error |
 | `Failed to create IAM role …`, `AccessDenied`, `Invalid principal`, `PERMISSION_DENIED` | The management identity can't do this in the account | Customer's admin | The admin fixes the permission or policy, then retry |
-| Quota or capacity errors (addresses, vCPUs, IPs) | The account is at a cloud limit | Customer's admin | The admin raises the quota or picks another network option, then retry |
+| Quota or capacity errors (addresses, vCPUs, IPs) | The account is at a cloud limit | Customer's admin | The admin raises the quota or picks another network option, then retry. Changing the machine type can run old and new machines side by side, so the vCPU quota must cover both, not only the final count. |
 | `VPC … needs private subnets` | The chosen network option doesn't fit the account | Customer's admin | The admin reruns initial setup with another network option |
 | `Capacity group '<g>' requires N failure domains, but 0 valid domains were selected` | The network has no subnets usable for that group | Customer's admin | Check the imported network's subnets and zones, then retry |
 | `Deployment health check failed` (repeating in events) | Health flaps between degraded and recovered | You | Logs around each event time |
@@ -59,6 +59,7 @@ retention period.
 | `JSON_ERROR`, `unknown field …`, or another parse error | `alien upgrade`, then repeat. As a stopgap: `alien deployments ls --json \| jq '.[] \| select(.id=="<dep>")'` |
 | `DEBUG_ACCESS_REQUEST_REQUIRED` | Rerun with `--request-access`, or create one with `alien access-requests create`, and wait for approval |
 | `FEATURE_NOT_SUPPORTED` from `debug exec` or `debug shell` | They work on Your machines and local deployments. Elsewhere use `commands invoke` or `debug` with an access request. |
+| `drain-machine` or `remove-machine` is refused | They work only on Your machines deployments. On AWS, Google Cloud, and Azure, use `alien deployments set-compute`. A `403` doesn't mean a stronger key would help: check the deployment's platform first. |
 | `Limit must be between 1 and 1000` | Narrow `--from`/`--to` and run several queries |
 | `--from` rejected | Use RFC 3339 with a zone: `2026-01-15T09:00:00Z` |
 | `COMMAND_TARGET_AMBIGUOUS` (409) from `commands invoke` | More than one resource handles commands. Pass `--target <resource-id>`. |
