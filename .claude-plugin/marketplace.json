@@ -5,20 +5,17 @@
     "url": "https://alien.dev"
   },
   "metadata": {
-    "description": "Agent skills for designing and building software that runs outside your cloud with Alien",
-    "version": "0.1.0"
+    "description": "An agent skill that adds Alien to a repository",
+    "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "alien",
-      "description": "Decide what to run outside your cloud, build it with Alien, add customer deployment to your product, and operate running deployments: architecture decisions, alien.ts, local dev, releases, setup links and the deployment portal, and CLI troubleshooting.",
+      "description": "Add Alien to a repository: sign the alien CLI in, prepare the Helm chart or Terraform, run alien init and alien check, publish the first release and make a private test link.",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/alien-architecture",
-        "./skills/alien-integration",
-        "./skills/alien-deploy",
-        "./skills/alien-operate"
+        "./skills/alien-integration"
       ]
     }
   ]
