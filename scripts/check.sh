@@ -34,7 +34,8 @@ if [ "${1:-}" = "--links" ]; then
     # Follow the host redirect, but flag a page that moved: the skill should name its new path.
     read -r code final < <(curl -s -o /dev/null -L -w '%{http_code} %{url_effective}\n' "$url")
     [ "$code" = "200" ] || { echo "$code $url"; fail=1; continue; }
-    [ "${final#https://www.}" = "${url#https://}" ] || { echo "moved $url -> $final"; fail=1; }
+    final=${final#https://}; final=${final#www.}
+    [ "$final" = "${url#https://}" ] || { echo "moved $url -> https://$final"; fail=1; }
   done
 fi
 
