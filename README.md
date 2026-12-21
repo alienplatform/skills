@@ -20,13 +20,6 @@ agents:
 npx skills add alienplatform/skills#v2
 ```
 
-As a Claude Code plugin:
-
-```bash
-claude plugin marketplace add alienplatform/skills@v2
-claude plugin install alien@alien-skills
-```
-
 Or copy `skills/alien-integration` into your agent's skills directory (for example
 `~/.claude/skills/` or `.agents/skills/` in your repository).
 
